@@ -1,8 +1,7 @@
 ===============================================================================
-        SISTEMA DE RESERVAS CINEMARK - INTERPRETACIÓN EN LENGUAJE NATURAL
+                        SISTEMA DE RESERVAS CINEMARK 
 ===============================================================================
-
-DESCRIPCIÓN GENERAL DEL SISTEMA
+                        DESCRIPCIÓN GENERAL DEL SISTEMA
 ===============================================================================
 
 El Sistema de Reservas Cinemark es una aplicación que simula el funcionamiento 
@@ -11,618 +10,724 @@ asientos y realizar reservas de manera interactiva. El sistema está diseñado
 para demostrar el uso práctico de estructuras de datos fundamentales como 
 vectores, matrices, colas y enumeraciones.
 
-ARQUITECTURA DEL SISTEMA
+===============================================================================
+                            PSEUDOCÓDIGO DETALLADO
 ===============================================================================
 
-1. ESTRUCTURA DE DATOS PRINCIPAL
+1. ESTRUCTURAS DE DATOS PRINCIPALES:
 
-El sistema se basa en una arquitectura de datos jerárquica:
+ENUMERACIÓN EstadoAsiento:
+    DISPONIBLE = 0
+    OCUPADO = 1
+    PREFERENCIAL = 2
+    SELECCIONADO = 3
 
-- CINE: Es un vector que contiene múltiples salas
-- SALA: Cada sala contiene una matriz bidimensional de asientos
-- ASIENTO: Cada asiento tiene un estado (disponible, ocupado, preferencial, etc.)
-- FUNCIONES: Un vector que almacena todas las películas con sus horarios
-- RESERVAS: Se gestionan mediante colas para procesamiento ordenado
-
-Esta estructura permite representar de manera natural la organización física 
-de un cine real, donde cada sala tiene una disposición específica de asientos 
-organizados en filas y columnas.
-
-2. GESTIÓN DE ESTADOS
-
-El sistema utiliza enumeraciones para manejar los diferentes estados de los 
-asientos:
-- DISPONIBLE: Asiento libre para reservar
-- OCUPADO: Asiento ya reservado por otro usuario
-- PREFERENCIAL: Asiento con precio especial (primeras filas)
-- SELECCIONADO: Asiento temporalmente elegido por el usuario actual
-- RESERVADO: Asiento confirmado en una reserva
-
-Esta gestión de estados permite un control preciso del inventario de asientos 
-y evita conflictos entre múltiples usuarios.
-
-FLUJO DE FUNCIONAMIENTO
-===============================================================================
-
-1. INICIALIZACIÓN DEL SISTEMA
-
-Al iniciar, el sistema:
-- Crea automáticamente 3 salas de cine
-- Cada sala tiene 10 filas con 15 asientos cada una (150 asientos por sala)
-- Las primeras 2 filas se marcan como preferenciales con precio especial
-- Se cargan películas de ejemplo con diferentes horarios
-- Se inicializa el catálogo de snacks disponibles
-
-2. PROCESO DE RESERVA
-
-El usuario sigue un flujo estructurado:
-
-a) SELECCIÓN DE PELÍCULA: El usuario ve la cartelera completa con todas las 
-   funciones disponibles, incluyendo película, horario, sala y precio.
-
-b) VISUALIZACIÓN DE SALA: El sistema muestra gráficamente la disposición de 
-   asientos usando símbolos:
-   - [O] para asientos disponibles
-   - [X] para asientos ocupados
-   - [P] para asientos preferenciales
-   - [S] para asientos seleccionados
-   - [R] para asientos reservados
-
-c) SELECCIÓN DE ASIENTOS: El usuario puede elegir múltiples asientos ingresando 
-   las coordenadas (fila, columna). El sistema valida que los asientos estén 
-   disponibles antes de permitir la selección.
-
-d) AGREGADO DE SNACKS: Opcionalmente, el usuario puede agregar productos del 
-   catálogo de snacks, especificando cantidades.
-
-e) CONFIRMACIÓN: El sistema calcula el total y muestra un resumen completo 
-   antes de confirmar la reserva.
-
-3. GESTIÓN DE COLAS Y LISTA DE ESPERA
-
-El sistema implementa un mecanismo de colas para:
-- COLA DE RESERVAS: Procesa las reservas confirmadas en orden
-- LISTA DE ESPERA: Cuando el sistema está saturado, los usuarios pueden 
-  esperar su turno
-- PROCESAMIENTO AUTOMÁTICO: Cuando se cancela una reserva, automáticamente 
-  se procesa la siguiente en la lista de espera
-
-ALGORITMOS Y ESTRUCTURAS DE DATOS UTILIZADAS
-===============================================================================
-
-1. MATRICES BIDIMENSIONALES
-
-La representación de asientos utiliza matrices bidimensionales:
-- Acceso directo O(1) a cualquier asiento mediante coordenadas [fila][columna]
-- Representación natural de la disposición física de la sala
-- Fácil visualización y manipulación de estados
-
-2. VECTORES DINÁMICOS
-
-Se utilizan vectores para:
-- Almacenar las salas del cine
-- Gestionar la lista de funciones disponibles
-- Mantener el catálogo de snacks
-- Almacenar los asientos seleccionados en cada reserva
-
-3. COLAS (FIFO - First In, First Out)
-
-Las colas se implementan para:
-- Procesar reservas en orden de llegada
-- Gestionar lista de espera de manera justa
-- Garantizar que no se pierdan reservas durante alta demanda
-
-4. ALGORITMOS DE BÚSQUEDA
-
-El sistema implementa búsqueda lineal O(n) para:
-- Encontrar salas por ID
-- Localizar funciones específicas
-- Buscar snacks en el catálogo
-- Recuperar reservas por número de confirmación
-
-FUNCIONALIDADES PRINCIPALES
-===============================================================================
-
-1. GESTIÓN DE CARTELERA
-- Visualización completa de películas disponibles
-- Información detallada de horarios y precios
-- Asociación automática de funciones con salas
-
-2. RESERVA INTERACTIVA DE ASIENTOS
-- Selección múltiple de asientos
-- Validación en tiempo real de disponibilidad
-- Cálculo automático de precios según tipo de asiento
-
-3. SISTEMA DE SNACKS
-- Catálogo completo con precios
-- Control de inventario
-- Agregado flexible de productos a la reserva
-
-4. GESTIÓN DE RESERVAS
-- Confirmación con ID único
-- Cálculo automático de totales
-- Resumen detallado antes de confirmar
-
-5. CANCELACIÓN Y LIBERACIÓN
-- Cancelación de reservas por ID
-- Liberación automática de asientos
-- Restauración de inventario de snacks
-- Procesamiento automático de lista de espera
-
-VENTAJAS DEL DISEÑO
-===============================================================================
-
-1. EFICIENCIA EN MEMORIA
-- Uso óptimo de matrices para representación espacial
-- Vectores dinámicos que se ajustan según necesidad
-- Estados enumerados que ocupan mínimo espacio
-
-2. ESCALABILIDAD
-- Fácil agregar nuevas salas modificando la inicialización
-- Catálogo de snacks expandible
-- Sistema de colas que maneja alta demanda
-
-3. MANTENIBILIDAD
-- Código modular con funciones específicas
-- Separación clara entre datos y lógica
-- Fácil modificación de precios y configuraciones
-
-4. EXPERIENCIA DE USUARIO
-- Interfaz intuitiva con menús claros
-- Visualización gráfica de asientos
-- Confirmaciones y validaciones en cada paso
-
-CASOS DE USO PRÁCTICOS
-===============================================================================
-
-1. RESERVA SIMPLE
-Un usuario selecciona una película, elige 2 asientos contiguos, agrega palomitas 
-y confirma su reserva. El sistema procesa todo automáticamente.
-
-2. GESTIÓN DE ALTA DEMANDA
-Durante el estreno de una película popular, múltiples usuarios intentan reservar 
-simultáneamente. El sistema usa colas para procesar ordenadamente y lista de 
-espera para usuarios que no encuentran disponibilidad inmediata.
-
-3. CANCELACIÓN Y REASIGNACIÓN
-Un usuario cancela su reserva 30 minutos antes de la función. El sistema libera 
-automáticamente los asientos y procesa la siguiente reserva en lista de espera.
-
-4. GESTIÓN DE INVENTARIO
-El sistema controla automáticamente el inventario de snacks, evitando 
-sobreventa y actualizando disponibilidad en tiempo real.
-
-APLICACIÓN EDUCATIVA
-===============================================================================
-
-Este sistema demuestra conceptos fundamentales de estructuras de datos:
-
-- VECTORES: Para colecciones dinámicas de elementos homogéneos
-- MATRICES: Para representación bidimensional de datos espaciales
-- COLAS: Para procesamiento ordenado y gestión de espera
-- ENUMERACIONES: Para control de estados finitos
-- BÚSQUEDA LINEAL: Para localización de elementos en colecciones
-- VALIDACIÓN DE DATOS: Para mantener integridad del sistema
-
-El proyecto integra estos conceptos en una aplicación práctica y comprensible, 
-demostrando cómo las estructuras de datos abstractas se aplican en sistemas 
-reales de software.
-
-===============================================================================
-                                    FIN DE LA INTERPRETACIÓN
-===============================================================================
-
-
-===============================================================================
-                    SISTEMA DE RESERVAS CINEMARK - PSEUDOCÓDIGO
-===============================================================================
-
-1. ESTRUCTURAS DE DATOS PRINCIPALES
-===============================================================================
+ENUMERACIÓN EstadoReserva:
+    ACTIVA
+    CANCELADA
+    PENDIENTE
 
 ESTRUCTURA Asiento:
-    estado: ENUMERACION (DISPONIBLE, OCUPADO, PREFERENCIAL, SELECCIONADO, RESERVADO)
-    precio: REAL
+    estado: EstadoAsiento
     fila: ENTERO
     columna: ENTERO
+    precio: REAL
+    
+    CONSTRUCTOR(fila, columna, estado, precio)
 
-ESTRUCTURA Sala:
+ESTRUCTURA Pelicula:
     id: ENTERO
     nombre: CADENA
-    filas: ENTERO
-    columnas: ENTERO
-    asientos: MATRIZ[filas][columnas] DE Asiento
-    
-ESTRUCTURA Funcion:
-    id: ENTERO
-    pelicula: CADENA
+    genero: CADENA
+    duracion: ENTERO
     horario: CADENA
-    sala_id: ENTERO
-    precio_base: REAL
-    asientos_disponibles: ENTERO
+    salaId: ENTERO
+    
+    CONSTRUCTOR(id, nombre, genero, duracion, horario, salaId)
 
 ESTRUCTURA Snack:
     id: ENTERO
     nombre: CADENA
     precio: REAL
-    cantidad_disponible: ENTERO
+    cantidad: ENTERO
+    
+    CONSTRUCTOR(id, nombre, precio, cantidad)
 
 ESTRUCTURA Reserva:
     id: ENTERO
-    funcion_id: ENTERO
-    asientos_seleccionados: VECTOR DE Asiento
-    snacks_seleccionados: VECTOR DE Snack
+    peliculaId: ENTERO
+    asientosSeleccionados: VECTOR DE Asiento
+    snacksSeleccionados: VECTOR DE Snack
     total: REAL
-    estado: CADENA
+    estado: EstadoReserva
+    nombrePelicula: CADENA
 
-2. VARIABLES GLOBALES DEL SISTEMA
-===============================================================================
+2. CLASE PRINCIPAL DEL SISTEMA:
 
-cine: VECTOR DE Sala
-funciones: VECTOR DE Funcion
-catalogo_snacks: VECTOR DE Snack
-cola_reservas: COLA DE Reserva
-lista_espera: COLA DE Reserva
-reserva_actual: Reserva
+CLASE SistemaCinemark:
+    VARIABLES PRIVADAS:
+        salas: VECTOR DE VECTOR DE Asiento
+        peliculas: VECTOR DE Pelicula
+        catalogoSnacks: VECTOR DE Snack
+        reservasRealizadas: VECTOR DE Reserva
+        listaEspera: COLA DE Reserva
+        contadorReservas: ENTERO
+        FILAS: CONSTANTE = 8
+        COLUMNAS: CONSTANTE = 12
+        NUM_SALAS: CONSTANTE = 3
 
-3. ALGORITMO PRINCIPAL
-===============================================================================
+3. ALGORITMO PRINCIPAL:
 
-ALGORITMO SistemaCinemark:
-    INICIO
-        InicializarSistema()
+FUNCIÓN ejecutarSistema():
+    REPETIR:
+        mostrarMenuPrincipal()
+        LEER opcion
         
-        REPETIR
-            opcion = MostrarMenuPrincipal()
-            
-            SEGUN opcion:
-                CASO 1: VerCartelera()
-                CASO 2: SeleccionarFuncion()
-                CASO 3: VisualizarSala()
-                CASO 4: SeleccionarAsientos()
-                CASO 5: AgregarSnacks()
-                CASO 6: ConfirmarReserva()
-                CASO 7: CancelarReserva()
-                CASO 8: MostrarReservas()
-                CASO 9: Salir()
-                
-        HASTA QUE opcion = 9
-    FIN
+        SEGÚN opcion:
+            CASO 1: seleccionarPelicula()
+            CASO 2: buscarPeliculaPorNombre()
+            CASO 3: mostrarReservas()
+            CASO 4: salirDelSistema()
+            DEFECTO: mostrar error
+    HASTA QUE opcion = 4
 
-4. FUNCIONES DE INICIALIZACIÓN
-===============================================================================
+4. INICIALIZACIÓN DEL SISTEMA:
 
-FUNCION InicializarSistema():
+FUNCIÓN inicializarSistema():
     // Crear salas con matrices de asientos
-    PARA i = 1 HASTA 3:
-        sala = NUEVA Sala
-        sala.id = i
-        sala.nombre = "Sala " + i
-        sala.filas = 10
-        sala.columnas = 15
-        
-        // Inicializar matriz de asientos
-        PARA fila = 0 HASTA sala.filas-1:
-            PARA col = 0 HASTA sala.columnas-1:
-                asiento = NUEVO Asiento
-                asiento.estado = DISPONIBLE
-                asiento.fila = fila
-                asiento.columna = col
-                
-                // Asientos preferenciales (primeras 2 filas)
-                SI fila < 2 ENTONCES
-                    asiento.estado = PREFERENCIAL
-                    asiento.precio = 15000
-                SINO
-                    asiento.precio = 12000
-                
-                sala.asientos[fila][col] = asiento
-        
-        cine.AGREGAR(sala)
+    PARA sala = 0 HASTA NUM_SALAS-1:
+        PARA fila = 0 HASTA FILAS-1:
+            PARA columna = 0 HASTA COLUMNAS-1:
+                index = fila * COLUMNAS + columna
+                precio = SI fila < 2 ENTONCES 18000 SINO 12000
+                estado = SI fila < 2 ENTONCES PREFERENCIAL SINO DISPONIBLE
+                salas[sala][index] = NUEVO Asiento(fila+1, columna+1, estado, precio)
     
-    // Inicializar funciones y snacks
-    CargarFunciones()
-    CargarSnacks()
-
-FUNCION CargarFunciones():
-    // Crear funciones de ejemplo
-    funcion1 = NUEVA Funcion
-    funcion1.id = 1
-    funcion1.pelicula = "Avengers: Endgame"
-    funcion1.horario = "14:00"
-    funcion1.sala_id = 1
-    funcion1.precio_base = 12000
-    funciones.AGREGAR(funcion1)
+    // Inicializar películas predefinidas
+    peliculas = [
+        Pelicula(1, "AVENGERS ENDGAME", "Accion", 180, "14:30", 1),
+        Pelicula(2, "TOY STORY 4", "Animacion", 100, "16:45", 2),
+        Pelicula(3, "JOKER", "Drama", 122, "19:20", 3),
+        Pelicula(4, "SPIDER-MAN NO WAY HOME", "Accion", 148, "21:00", 1),
+        Pelicula(5, "FROZEN 2", "Animacion", 103, "15:15", 2)
+    ]
     
-    // Repetir para más funciones...
+    // Inicializar catálogo de snacks
+    catalogoSnacks = [
+        Snack(1, "Palomitas Grandes", 8500, 0),
+        Snack(2, "Gaseosa Grande", 6500, 0),
+        Snack(3, "Combo Familiar", 15000, 0),
+        Snack(4, "Nachos con Queso", 7500, 0),
+        Snack(5, "Dulces Variados", 4500, 0),
+        Snack(6, "Hot Dog", 9000, 0)
+    ]
 
-FUNCION CargarSnacks():
-    snack1 = NUEVO Snack
-    snack1.id = 1
-    snack1.nombre = "Palomitas Grandes"
-    snack1.precio = 8000
-    snack1.cantidad_disponible = 50
-    catalogo_snacks.AGREGAR(snack1)
+5. MENÚ PRINCIPAL Y CARTELERA:
+
+FUNCIÓN mostrarMenuPrincipal():
+    ESCRIBIR separador decorativo
+    ESCRIBIR "| ===🎬=== CARTELERA CINEMARK ===🎬=== |"
     
-    // Repetir para más snacks...
-
-5. FUNCIONES DE VISUALIZACIÓN
-===============================================================================
-
-FUNCION MostrarMenuPrincipal():
-    ESCRIBIR "=== SISTEMA CINEMARK ==="
-    ESCRIBIR "1. Ver Cartelera"
-    ESCRIBIR "2. Seleccionar Función"
-    ESCRIBIR "3. Visualizar Sala"
-    ESCRIBIR "4. Seleccionar Asientos"
-    ESCRIBIR "5. Agregar Snacks"
-    ESCRIBIR "6. Confirmar Reserva"
-    ESCRIBIR "7. Cancelar Reserva"
-    ESCRIBIR "8. Mostrar Reservas"
-    ESCRIBIR "9. Salir"
-    ESCRIBIR "Seleccione una opción: "
-    LEER opcion
-    RETORNAR opcion
-
-FUNCION VerCartelera():
-    ESCRIBIR "=== CARTELERA ==="
-    PARA CADA funcion EN funciones:
-        ESCRIBIR "ID: " + funcion.id
-        ESCRIBIR "Película: " + funcion.pelicula
-        ESCRIBIR "Horario: " + funcion.horario
-        ESCRIBIR "Sala: " + funcion.sala_id
-        ESCRIBIR "Precio: $" + funcion.precio_base
-        ESCRIBIR "------------------------"
-
-FUNCION VisualizarSala(sala_id):
-    sala = BuscarSala(sala_id)
+    // Mostrar catálogo completo de películas
+    PARA CADA pelicula EN peliculas:
+        ESCRIBIR "| INFO | 🎬 [" + pelicula.id + "] " + pelicula.nombre
+        ESCRIBIR "| INFO |     📁 Género: " + pelicula.genero + " | ⏱️ Duración: " + pelicula.duracion + " min"
+        ESCRIBIR "| INFO |     🕐 Horario: " + pelicula.horario + " | 🏛️ Sala: " + pelicula.salaId
     
-    ESCRIBIR "=== SALA " + sala.nombre + " ==="
-    ESCRIBIR "PANTALLA"
-    ESCRIBIR "------------------------"
+    // Mostrar opciones del menú
+    ESCRIBIR "| INFO | [1] 🎬 Seleccionar Película"
+    ESCRIBIR "| INFO | [2] 🔍 Buscar Película por Nombre"
+    ESCRIBIR "| INFO | [3] 📊 Mostrar Reservas"
+    ESCRIBIR "| INFO | [4] 🚪 Salir del Sistema"
+
+6. SELECCIÓN DE PELÍCULA:
+
+FUNCIÓN seleccionarPelicula():
+    ESCRIBIR "| PREGUNTA | 🎬 Ingrese el ID de la película: "
+    LEER idPelicula
     
-    PARA fila = 0 HASTA sala.filas-1:
-        ESCRIBIR "Fila " + (fila+1) + ": "
-        PARA col = 0 HASTA sala.columnas-1:
-            asiento = sala.asientos[fila][col]
-            
-            SEGUN asiento.estado:
-                CASO DISPONIBLE: ESCRIBIR "[O]"
-                CASO OCUPADO: ESCRIBIR "[X]"
-                CASO PREFERENCIAL: ESCRIBIR "[P]"
-                CASO SELECCIONADO: ESCRIBIR "[S]"
-                CASO RESERVADO: ESCRIBIR "[R]"
-        ESCRIBIR NUEVA_LINEA
-    
-    ESCRIBIR "Leyenda:"
-    ESCRIBIR "[O] Disponible  [X] Ocupado  [P] Preferencial  [S] Seleccionado  [R] Reservado"
-
-6. FUNCIONES DE SELECCIÓN Y RESERVA
-===============================================================================
-
-FUNCION SeleccionarFuncion():
-    VerCartelera()
-    ESCRIBIR "Ingrese el ID de la función: "
-    LEER funcion_id
-    
-    funcion = BuscarFuncion(funcion_id)
-    SI funcion != NULO ENTONCES
-        reserva_actual.funcion_id = funcion_id
-        ESCRIBIR "Función seleccionada: " + funcion.pelicula
-        VisualizarSala(funcion.sala_id)
-    SINO
-        ESCRIBIR "Función no encontrada"
-
-FUNCION SeleccionarAsientos(funcion_id):
-    funcion = BuscarFuncion(funcion_id)
-    sala = BuscarSala(funcion.sala_id)
-    
-    REPETIR
-        VisualizarSala(sala.id)
-        ESCRIBIR "Ingrese fila y columna (0 0 para terminar): "
-        LEER fila, columna
-        
-        SI fila != 0 Y columna != 0 ENTONCES
-            SI ValidarAsiento(sala, fila-1, columna-1) ENTONCES
-                sala.asientos[fila-1][columna-1].estado = SELECCIONADO
-                reserva_actual.asientos_seleccionados.AGREGAR(sala.asientos[fila-1][columna-1])
-                ESCRIBIR "Asiento seleccionado correctamente"
-            SINO
-                ESCRIBIR "Asiento no disponible o ya ocupado"
-                
-    HASTA QUE fila = 0 Y columna = 0
-
-FUNCION AgregarSnacks():
-    ESCRIBIR "=== CATÁLOGO DE SNACKS ==="
-    PARA CADA snack EN catalogo_snacks:
-        ESCRIBIR "ID: " + snack.id + " - " + snack.nombre + " - $" + snack.precio
-    
-    REPETIR
-        ESCRIBIR "Ingrese ID del snack (0 para terminar): "
-        LEER snack_id
-        
-        SI snack_id != 0 ENTONCES
-            snack = BuscarSnack(snack_id)
-            SI snack != NULO Y snack.cantidad_disponible > 0 ENTONCES
-                ESCRIBIR "Ingrese cantidad: "
-                LEER cantidad
-                
-                PARA i = 1 HASTA cantidad:
-                    reserva_actual.snacks_seleccionados.AGREGAR(snack)
-                
-                snack.cantidad_disponible = snack.cantidad_disponible - cantidad
-                ESCRIBIR "Snack agregado correctamente"
-            SINO
-                ESCRIBIR "Snack no disponible"
-                
-    HASTA QUE snack_id = 0
-
-7. FUNCIONES DE PROCESAMIENTO
-===============================================================================
-
-FUNCION ConfirmarReserva():
-    SI reserva_actual.asientos_seleccionados.ESTA_VACIA() ENTONCES
-        ESCRIBIR "No hay asientos seleccionados"
+    pelicula = buscarPeliculaPorId(idPelicula)
+    SI pelicula NO encontrada ENTONCES:
+        ESCRIBIR "| ERROR | ❌ Película no encontrada"
         RETORNAR
     
-    // Calcular total
-    total = 0
-    PARA CADA asiento EN reserva_actual.asientos_seleccionados:
-        total = total + asiento.precio
-    
-    PARA CADA snack EN reserva_actual.snacks_seleccionados:
-        total = total + snack.precio
-    
-    reserva_actual.total = total
-    
-    // Mostrar resumen
-    ESCRIBIR "=== RESUMEN DE RESERVA ==="
-    funcion = BuscarFuncion(reserva_actual.funcion_id)
-    ESCRIBIR "Película: " + funcion.pelicula
-    ESCRIBIR "Horario: " + funcion.horario
-    ESCRIBIR "Asientos: " + reserva_actual.asientos_seleccionados.TAMAÑO()
-    ESCRIBIR "Total: $" + total
-    
-    ESCRIBIR "¿Confirmar reserva? (S/N): "
-    LEER confirmacion
-    
-    SI confirmacion = "S" O confirmacion = "s" ENTONCES
-        ProcesarReserva()
-    SINO
-        CancelarSeleccion()
+    ESCRIBIR "| ¡ALERTA! | ✅ Película seleccionada: " + pelicula.nombre
+    mostrarSala(pelicula)
 
-FUNCION ProcesarReserva():
-    // Generar ID único para la reserva
-    reserva_actual.id = GenerarIDReserva()
-    reserva_actual.estado = "CONFIRMADA"
-    
-    // Actualizar estados de asientos
-    PARA CADA asiento EN reserva_actual.asientos_seleccionados:
-        asiento.estado = RESERVADO
-    
-    // Agregar a cola de reservas
-    cola_reservas.ENCOLAR(reserva_actual)
-    
-    ESCRIBIR "¡Reserva confirmada exitosamente!"
-    ESCRIBIR "ID de reserva: " + reserva_actual.id
-    
-    // Limpiar reserva actual
-    LimpiarReservaActual()
+7. VISUALIZACIÓN DE SALA:
 
-FUNCION CancelarReserva():
-    ESCRIBIR "Ingrese ID de reserva a cancelar: "
-    LEER reserva_id
+FUNCIÓN mostrarSala(pelicula):
+    ESCRIBIR "| ===🏛️=== SALA " + pelicula.salaId + " - " + pelicula.nombre + " ===🏛️=== |"
     
-    reserva = BuscarReserva(reserva_id)
-    SI reserva != NULO ENTONCES
-        // Liberar asientos
-        PARA CADA asiento EN reserva.asientos_seleccionados:
-            asiento.estado = DISPONIBLE
-        
-        // Restaurar snacks
-        PARA CADA snack EN reserva.snacks_seleccionados:
-            snack_original = BuscarSnack(snack.id)
-            snack_original.cantidad_disponible = snack_original.cantidad_disponible + 1
-        
-        // Remover de cola
-        cola_reservas.REMOVER(reserva)
-        
-        ESCRIBIR "Reserva cancelada exitosamente"
-        
-        // Procesar lista de espera
-        ProcesarListaEspera()
-    SINO
-        ESCRIBIR "Reserva no encontrada"
+    // Mostrar pantalla
+    ESCRIBIR "🎭 PANTALLA"
+    
+    // Mostrar matriz de asientos
+    sala = salas[pelicula.salaId - 1]
+    
+    // Encabezado de columnas
+    PARA j = 1 HASTA COLUMNAS:
+        ESCRIBIR j
+    
+    // Filas de asientos
+    PARA i = 0 HASTA FILAS-1:
+        ESCRIBIR char('A' + i) + "|"
+        PARA j = 0 HASTA COLUMNAS-1:
+            index = i * COLUMNAS + j
+            SEGÚN sala[index].estado:
+                CASO DISPONIBLE: simbolo = 'O'
+                CASO OCUPADO: simbolo = 'X'
+                CASO PREFERENCIAL: simbolo = 'P'
+                CASO SELECCIONADO: simbolo = 'S'
+            ESCRIBIR " " + simbolo + " "
+    
+    ESCRIBIR "| INFO | [O] Disponible | [P] Preferencial | [X] Ocupado | [S] Seleccionado"
+    
+    submenuSala(pelicula)
 
-8. FUNCIONES DE BÚSQUEDA Y VALIDACIÓN
+8. SUBMENU DE SALA:
+
+FUNCIÓN submenuSala(pelicula):
+    REPETIR:
+        ESCRIBIR "| INFO | [1] 🪑 Seleccionar Asientos"
+        ESCRIBIR "| INFO | [2] ➡️ Continuar"
+        LEER opcion
+        
+        SEGÚN opcion:
+            CASO 1: seleccionarAsientos(pelicula)
+            CASO 2: RETORNAR
+            DEFECTO: ESCRIBIR "| ERROR | ❌ Opción inválida"
+    HASTA QUE opcion = 2
+
+9. SELECCIÓN DE ASIENTOS:
+
+FUNCIÓN seleccionarAsientos(pelicula):
+    asientosSeleccionados = VECTOR VACÍO
+    sala = salas[pelicula.salaId - 1]
+    
+    ESCRIBIR "| INFO | 📝 Formato: Fila(A-H) + Número(1-12). Ejemplo: A5"
+    ESCRIBIR "| INFO | 📝 Para confirmar selección, escriba: CONFIRMAR"
+    
+    REPETIR:
+        ESCRIBIR "| PREGUNTA | 🎯 Ingrese asiento (o CONFIRMAR): "
+        LEER entrada
+        
+        SI entrada = "CONFIRMAR" ENTONCES:
+            SI asientosSeleccionados NO está vacío ENTONCES:
+                procesarSeleccionAsientos(pelicula, asientosSeleccionados)
+                RETORNAR
+            SINO:
+                ESCRIBIR "| ERROR | ❌ Debe seleccionar al menos un asiento"
+        SINO:
+            procesarEntradaAsiento(entrada, pelicula, asientosSeleccionados, sala)
+    HASTA QUE FALSO
+
+10. PROCESAMIENTO DE ENTRADA DE ASIENTO:
+
+FUNCIÓN procesarEntradaAsiento(entrada, pelicula, asientosSeleccionados, sala):
+    SI longitud(entrada) < 2 ENTONCES:
+        ESCRIBIR "| ERROR | ❌ Formato inválido"
+        RETORNAR
+    
+    filaChar = mayúscula(entrada[0])
+    fila = filaChar - 'A'
+    columna = convertirAEntero(entrada.substring(1)) - 1
+    
+    SI fila < 0 O fila >= FILAS O columna < 0 O columna >= COLUMNAS ENTONCES:
+        ESCRIBIR "| ERROR | ❌ Asiento fuera de rango"
+        RETORNAR
+    
+    index = fila * COLUMNAS + columna
+    
+    SI sala[index].estado = OCUPADO ENTONCES:
+        ESCRIBIR "| ¡ALERTA! | ⚠️ El asiento ya se ha reservado"
+        ESCRIBIR "| PREGUNTA | 🎯 ¿Quiere entrar a la fila de espera hasta que este sea liberado? (s/n): "
+        LEER respuesta
+        
+        SI respuesta = 's' O respuesta = 'S' ENTONCES:
+            crearReservaPendiente(pelicula, fila + 1, columna + 1)
+            RETORNAR
+        SINO:
+            ESCRIBIR "| INFO | 📝 Ingrese un asiento disponible/válido"
+            RETORNAR
+    
+    SI sala[index].estado = SELECCIONADO ENTONCES:
+        ESCRIBIR "| ERROR | ❌ Asiento ya seleccionado en esta sesión"
+        RETORNAR
+    
+    // Seleccionar asiento
+    sala[index].estado = SELECCIONADO
+    asientosSeleccionados.AGREGAR(sala[index])
+    ESCRIBIR "| ¡ALERTA! | ✅ Asiento " + entrada + " seleccionado correctamente"
+    
+    mostrarSala(pelicula)
+
+11. CREACIÓN DE RESERVA PENDIENTE:
+
+FUNCIÓN crearReservaPendiente(pelicula, fila, columna):
+    reservaPendiente = NUEVA Reserva
+    reservaPendiente.id = contadorReservas++
+    reservaPendiente.peliculaId = pelicula.id
+    reservaPendiente.nombrePelicula = pelicula.nombre
+    reservaPendiente.estado = PENDIENTE
+    
+    asientoPendiente = NUEVO Asiento(fila, columna, DISPONIBLE, 0)
+    reservaPendiente.asientosSeleccionados.AGREGAR(asientoPendiente)
+    
+    reservasRealizadas.AGREGAR(reservaPendiente)
+    listaEspera.ENCOLAR(reservaPendiente)
+    
+    ESCRIBIR "| ¡ALERTA! | ✅ Agregado a lista de espera. ID de reserva: " + reservaPendiente.id
+    
+    submenuListaEspera(pelicula)
+
+12. SUBMENU DE LISTA DE ESPERA:
+
+FUNCIÓN submenuListaEspera(pelicula):
+    REPETIR:
+        ESCRIBIR "| INFO | [1] 🪑 Volver a Asientos"
+        ESCRIBIR "| INFO | [2] 🔙 Regresar al Catálogo"
+        LEER opcion
+        
+        SEGÚN opcion:
+            CASO 1: mostrarSala(pelicula)
+            CASO 2: ejecutarSistema()
+            DEFECTO: ESCRIBIR "| ERROR | ❌ Opción inválida"
+    HASTA QUE opcion = 1 O opcion = 2
+
+13. SELECCIÓN DE SNACKS:
+
+FUNCIÓN seleccionarSnacks(pelicula, asientosSeleccionados):
+    snacksSeleccionados = VECTOR VACÍO
+    
+    ESCRIBIR "| ===🍿=== CATÁLOGO DE SNACKS ===🍿=== |"
+    
+    PARA CADA snack EN catalogoSnacks:
+        ESCRIBIR "| INFO | 🍿 [" + snack.id + "] " + snack.nombre + " - $" + snack.precio
+    
+    submenuSnacks(pelicula, asientosSeleccionados, snacksSeleccionados)
+
+14. SUBMENU DE SNACKS:
+
+FUNCIÓN submenuSnacks(pelicula, asientosSeleccionados, snacksSeleccionados):
+    REPETIR:
+        ESCRIBIR "| INFO | [1] 🍿 Seleccionar Snacks"
+        ESCRIBIR "| INFO | [2] ➡️ Continuar"
+        ESCRIBIR "| INFO | [3] 🔙 Regresar a Asientos"
+        LEER opcion
+        
+        SEGÚN opcion:
+            CASO 1: procesarSeleccionSnacks(snacksSeleccionados)
+            CASO 2: mostrarResumenReserva(pelicula, asientosSeleccionados, snacksSeleccionados)
+            CASO 3: 
+                limpiarSeleccionAsientos(pelicula.salaId - 1, asientosSeleccionados)
+                mostrarSala(pelicula)
+            DEFECTO: ESCRIBIR "| ERROR | ❌ Opción inválida"
+    HASTA QUE FALSO
+
+15. PROCESAMIENTO DE SELECCIÓN DE SNACKS:
+
+FUNCIÓN procesarSeleccionSnacks(snacksSeleccionados):
+    ESCRIBIR "| PREGUNTA | 🍿 Ingrese ID del snack: "
+    LEER idSnack
+    
+    snack = buscarSnackPorId(idSnack)
+    SI snack NO encontrado ENTONCES:
+        ESCRIBIR "| ERROR | ❌ Snack no encontrado"
+        RETORNAR
+    
+    ESCRIBIR "| PREGUNTA | 🔢 Ingrese cantidad: "
+    LEER cantidad
+    
+    snackSeleccionado = snack
+    snackSeleccionado.cantidad = cantidad
+    snacksSeleccionados.AGREGAR(snackSeleccionado)
+    
+    ESCRIBIR "| ¡ALERTA! | ✅ " + cantidad + "x " + snackSeleccionado.nombre + " agregado al pedido"
+
+16. RESUMEN DE RESERVA:
+
+FUNCIÓN mostrarResumenReserva(pelicula, asientosSeleccionados, snacksSeleccionados):
+    totalAsientos = 0
+    totalSnacks = 0
+    
+    ESCRIBIR "| ===📋=== RESUMEN DE RESERVA ===📋=== |"
+    
+    // Datos de la función
+    ESCRIBIR "| INFO | 🎬 PELÍCULA: " + pelicula.nombre
+    ESCRIBIR "| INFO | 📁 GÉNERO: " + pelicula.genero
+    ESCRIBIR "| INFO | ⏱️ DURACIÓN: " + pelicula.duracion + " minutos"
+    ESCRIBIR "| INFO | 🕐 HORARIO: " + pelicula.horario
+    ESCRIBIR "| INFO | 🏛️ SALA: " + pelicula.salaId
+    
+    // Asientos seleccionados
+    ESCRIBIR "| INFO | 🪑 ASIENTOS SELECCIONADOS (" + tamaño(asientosSeleccionados) + " asientos):"
+    PARA i = 0 HASTA tamaño(asientosSeleccionados)-1:
+        asiento = asientosSeleccionados[i]
+        fila = 'A' + (asiento.fila - 1)
+        tipoAsiento = SI asiento.fila <= 2 ENTONCES "PREFERENCIAL" SINO "NORMAL"
+        ESCRIBIR "| INFO |   " + (i + 1) + ". Asiento " + fila + asiento.columna + " (" + tipoAsiento + ") - $" + asiento.precio
+        totalAsientos += asiento.precio
+    
+    ESCRIBIR "| ¡ALERTA! | 💰 SUBTOTAL ASIENTOS: $" + totalAsientos
+    
+    // Snacks seleccionados
+    SI snacksSeleccionados NO está vacío ENTONCES:
+        ESCRIBIR "| INFO | 🍿 SNACKS SELECCIONADOS (" + tamaño(snacksSeleccionados) + " productos):"
+        PARA i = 0 HASTA tamaño(snacksSeleccionados)-1:
+            snack = snacksSeleccionados[i]
+            subtotalSnack = snack.precio * snack.cantidad
+            ESCRIBIR "| INFO |   " + (i + 1) + ". " + snack.cantidad + "x " + snack.nombre + " ($" + snack.precio + " c/u) - $" + subtotalSnack
+            totalSnacks += subtotalSnack
+        ESCRIBIR "| ¡ALERTA! | 💰 SUBTOTAL SNACKS: $" + totalSnacks
+    SINO:
+        ESCRIBIR "| INFO | 🍿 SNACKS: Ningún snack seleccionado"
+    
+    total = totalAsientos + totalSnacks
+    ESCRIBIR "| INFO | 📊 RESUMEN FINANCIERO:"
+    ESCRIBIR "| INFO |   • Asientos (" + tamaño(asientosSeleccionados) + "): $" + totalAsientos
+    ESCRIBIR "| INFO |   • Snacks: $" + totalSnacks
+    ESCRIBIR "| ¡ALERTA! | 💰 TOTAL FINAL A PAGAR: $" + total
+    
+    submenuResumen(pelicula, asientosSeleccionados, snacksSeleccionados, total)
+
+17. SUBMENU DE RESUMEN:
+
+FUNCIÓN submenuResumen(pelicula, asientosSeleccionados, snacksSeleccionados, total):
+    REPETIR:
+        ESCRIBIR "| INFO | [1] ✅ Confirmar Reserva"
+        ESCRIBIR "| INFO | [2] 🔄 Modificar Snacks"
+        LEER opcion
+        
+        SEGÚN opcion:
+            CASO 1: confirmarReserva(pelicula, asientosSeleccionados, snacksSeleccionados, total)
+            CASO 2: 
+                snacksSeleccionados.LIMPIAR()
+                seleccionarSnacks(pelicula, asientosSeleccionados)
+            DEFECTO: ESCRIBIR "| ERROR | ❌ Opción inválida"
+    HASTA QUE FALSO
+
+18. CONFIRMACIÓN DE RESERVA:
+
+FUNCIÓN confirmarReserva(pelicula, asientosSeleccionados, snacksSeleccionados, total):
+    reservaPendienteActualizada = FALSO
+    
+    // Buscar si hay reserva pendiente para actualizar
+    PARA CADA reserva EN reservasRealizadas:
+        SI reserva.estado = PENDIENTE Y reserva.peliculaId = pelicula.id ENTONCES:
+            reserva.asientosSeleccionados = asientosSeleccionados
+            reserva.snacksSeleccionados = snacksSeleccionados
+            reserva.total = total
+            reserva.estado = ACTIVA
+            reservaPendienteActualizada = VERDADERO
+            
+            ESCRIBIR "| ===✅=== RESERVA CONFIRMADA ===✅=== |"
+            ESCRIBIR "| ¡ALERTA! | 🎉 ¡Reserva pendiente actualizada exitosamente!"
+            ESCRIBIR "| INFO | 🎫 ID de Reserva: " + reserva.id
+            ESCRIBIR "| INFO | 💰 Total Pagado: $" + total
+            ESCRIBIR "| INFO | 🎬 Disfrute su función de " + pelicula.nombre
+            SALIR DEL BUCLE
+    
+    // Si no había reserva pendiente, crear nueva
+    SI NO reservaPendienteActualizada ENTONCES:
+        nuevaReserva = NUEVA Reserva
+        nuevaReserva.id = contadorReservas++
+        nuevaReserva.peliculaId = pelicula.id
+        nuevaReserva.nombrePelicula = pelicula.nombre
+        nuevaReserva.asientosSeleccionados = asientosSeleccionados
+        nuevaReserva.snacksSeleccionados = snacksSeleccionados
+        nuevaReserva.total = total
+        nuevaReserva.estado = ACTIVA
+        
+        reservasRealizadas.AGREGAR(nuevaReserva)
+        
+        ESCRIBIR "| ===✅=== RESERVA CONFIRMADA ===✅=== |"
+        ESCRIBIR "| ¡ALERTA! | 🎉 ¡Reserva realizada exitosamente!"
+        ESCRIBIR "| INFO | 🎫 ID de Reserva: " + nuevaReserva.id
+        ESCRIBIR "| INFO | 💰 Total Pagado: $" + total
+        ESCRIBIR "| INFO | 🎬 Disfrute su función de " + pelicula.nombre
+    
+    // Marcar asientos como ocupados
+    sala = salas[pelicula.salaId - 1]
+    PARA CADA asiento EN asientosSeleccionados:
+        index = (asiento.fila - 1) * COLUMNAS + (asiento.columna - 1)
+        sala[index].estado = OCUPADO
+    
+    procesarListaEspera()
+
+19. BÚSQUEDA DE PELÍCULAS:
+
+FUNCIÓN buscarPeliculaPorNombre():
+    ESCRIBIR "| PREGUNTA | 🔍 Ingrese el nombre de la película: "
+    LEER nombreBuscado
+    
+    nombreBuscado = convertirAMayúsculas(nombreBuscado)
+    
+    peliculasEncontradas = VECTOR VACÍO
+    sugerencias = VECTOR VACÍO
+    
+    PARA CADA pelicula EN peliculas:
+        nombrePelicula = convertirAMayúsculas(pelicula.nombre)
+        
+        SI nombrePelicula = nombreBuscado ENTONCES:
+            peliculasEncontradas.AGREGAR(pelicula)
+        SINO SI nombrePelicula CONTIENE nombreBuscado O nombreBuscado CONTIENE substring(nombrePelicula, 0, 3) ENTONCES:
+            sugerencias.AGREGAR(pelicula)
+    
+    SI peliculasEncontradas NO está vacío ENTONCES:
+        ESCRIBIR "| ¡ALERTA! | ✅ Película encontrada:"
+        PARA CADA pelicula EN peliculasEncontradas:
+            mostrarDetallesPelicula(pelicula)
+    SINO SI sugerencias NO está vacío ENTONCES:
+        ESCRIBIR "| ERROR | ❌ Película no encontrada, ¿Quisiste decir...?"
+        PARA CADA sugerencia EN sugerencias:
+            ESCRIBIR "| INFO | 🎬 " + sugerencia.nombre
+    SINO:
+        ESCRIBIR "| ERROR | ❌ No se encontraron películas con ese nombre"
+
+20. MOSTRAR RESERVAS:
+
+FUNCIÓN mostrarReservas():
+    SI reservasRealizadas está vacío ENTONCES:
+        ESCRIBIR "| INFO | 📋 No hay reservas realizadas"
+        RETORNAR
+    
+    ESCRIBIR "| ===📊=== RESERVAS REALIZADAS ===📊=== |"
+    
+    PARA CADA reserva EN reservasRealizadas:
+        mostrarDetalleReserva(reserva)
+    
+    submenuReservas()
+
+21. SUBMENU DE RESERVAS:
+
+FUNCIÓN submenuReservas():
+    REPETIR:
+        ESCRIBIR "| INFO | [1] 🔍 Buscar Reserva por ID"
+        ESCRIBIR "| INFO | [2] 🗑️ Eliminar Reserva por ID"
+        ESCRIBIR "| INFO | [3] 🔙 Regresar al Catálogo"
+        LEER opcion
+        
+        SEGÚN opcion:
+            CASO 1: buscarReservaPorId()
+            CASO 2: eliminarReservaPorId()
+            CASO 3: RETORNAR
+            DEFECTO: ESCRIBIR "| ERROR | ❌ Opción inválida"
+    HASTA QUE opcion = 3
+
+22. ELIMINACIÓN DE RESERVA:
+
+FUNCIÓN eliminarReservaPorId():
+    ESCRIBIR "| PREGUNTA | 🗑️ Ingrese ID de reserva a eliminar: "
+    LEER id
+    
+    reserva = buscarReservaPorId(id)
+    SI reserva encontrada ENTONCES:
+        SI reserva.estado = ACTIVA ENTONCES:
+            liberarAsientos(reserva)
+        
+        reserva.estado = CANCELADA
+        ESCRIBIR "| ¡ALERTA! | ✅ Reserva " + id + " cancelada exitosamente"
+    SINO:
+        ESCRIBIR "| ERROR | ❌ Reserva no encontrada"
+
+23. SALIR DEL SISTEMA:
+
+FUNCIÓN salirDelSistema():
+    ESCRIBIR "| ===🎬=== GRACIAS POR USAR CINEMARK ===🎬=== |"
+    ESCRIBIR "| ¡ALERTA! | 🎉 ¡Gracias por su confianza!"
+    ESCRIBIR "| INFO | 🎭 Esperamos verle pronto en nuestras salas"
+    ESCRIBIR "| INFO | 🎬 ¡Disfrute del mejor cine!"
+    ESCRIBIR "| ¡ALERTA! | 🔄 Liberando memoria del sistema..."
+    ESCRIBIR "| ¡ALERTA! | ✅ Sistema finalizado correctamente"
+    
+    // Liberar memoria
+    salas.LIMPIAR()
+    peliculas.LIMPIAR()
+    catalogoSnacks.LIMPIAR()
+    reservasRealizadas.LIMPIAR()
+    MIENTRAS listaEspera NO está vacía:
+        listaEspera.DESENCOLAR()
+
+===============================================================================
+                        INTERPRETACIÓN EN LENGUAJE NATURAL
 ===============================================================================
 
-FUNCION BuscarSala(sala_id):
-    PARA CADA sala EN cine:
-        SI sala.id = sala_id ENTONCES
-            RETORNAR sala
-    RETORNAR NULO
+DESCRIPCIÓN GENERAL DEL SISTEMA:
 
-FUNCION BuscarFuncion(funcion_id):
-    PARA CADA funcion EN funciones:
-        SI funcion.id = funcion_id ENTONCES
-            RETORNAR funcion
-    RETORNAR NULO
+El Sistema de Reservas Cinemark es una aplicación completa desarrollada en C++ que 
+simula las funcionalidades principales de un sistema de cine real. El sistema está 
+diseñado para cumplir con los criterios académicos específicos de evaluación y 
+utiliza estructuras de datos fundamentales como vectores, matrices, colas y 
+enumeraciones.
 
-FUNCION BuscarSnack(snack_id):
-    PARA CADA snack EN catalogo_snacks:
-        SI snack.id = snack_id ENTONCES
-            RETORNAR snack
-    RETORNAR NULO
+ARQUITECTURA DEL SISTEMA:
 
-FUNCION BuscarReserva(reserva_id):
-    PARA CADA reserva EN cola_reservas:
-        SI reserva.id = reserva_id ENTONCES
-            RETORNAR reserva
-    RETORNAR NULO
+1. ESTRUCTURAS DE DATOS PRINCIPALES:
+   - El sistema utiliza enumeraciones para definir estados claros (EstadoAsiento, 
+     EstadoReserva) que facilitan el control de flujo y la lógica del negocio.
+   - Las estructuras (Asiento, Pelicula, Snack, Reserva) encapsulan la información 
+     relevante de cada entidad del sistema.
+   - La clase principal SistemaCinemark actúa como controlador central que gestiona 
+     todas las operaciones.
 
-FUNCION ValidarAsiento(sala, fila, columna):
-    SI fila < 0 O fila >= sala.filas ENTONCES
-        RETORNAR FALSO
-    SI columna < 0 O columna >= sala.columnas ENTONCES
-        RETORNAR FALSO
-    
-    asiento = sala.asientos[fila][columna]
-    SI asiento.estado = DISPONIBLE O asiento.estado = PREFERENCIAL ENTONCES
-        RETORNAR VERDADERO
-    SINO
-        RETORNAR FALSO
+2. GESTIÓN DE MEMORIA Y DATOS:
+   - Utiliza vectores bidimensionales para representar las salas de cine como 
+     matrices de asientos, donde cada posición corresponde a un asiento específico.
+   - Implementa una cola (queue) para manejar la lista de espera cuando los 
+     asientos están ocupados, cumpliendo con el criterio de "Gestión de turnos 
+     o colas (15%)".
+   - Mantiene vectores dinámicos para almacenar películas, snacks y reservas, 
+     permitiendo operaciones eficientes de búsqueda y manipulación.
 
-9. FUNCIONES DE GESTIÓN DE COLAS
+FLUJO PRINCIPAL DEL USUARIO:
+
+1. INICIO DEL SISTEMA:
+   Al ejecutarse, el sistema inicializa automáticamente:
+   - 3 salas de cine con 8 filas y 12 columnas cada una (96 asientos por sala)
+   - Las primeras 2 filas se configuran como asientos preferenciales ($18,000)
+   - Las filas restantes como asientos normales ($12,000)
+   - Un catálogo predefinido de 5 películas con diferentes géneros y horarios
+   - Un catálogo de 6 tipos de snacks con precios variados
+
+2. MENÚ PRINCIPAL INTEGRADO:
+   El sistema presenta simultáneamente:
+   - La cartelera completa con todos los detalles de las películas disponibles
+   - Un menú con 4 opciones principales: seleccionar película, buscar película, 
+     mostrar reservas y salir del sistema
+   - Formato visual profesional con prefijos informativos y emojis descriptivos
+
+3. PROCESO DE RESERVA PASO A PASO:
+
+   a) SELECCIÓN DE PELÍCULA:
+      - El usuario ingresa el ID de la película deseada
+      - El sistema valida la existencia y muestra la información confirmada
+      - Automáticamente procede a mostrar la sala correspondiente
+
+   b) VISUALIZACIÓN DE SALA:
+      - Presenta una representación gráfica de la sala con:
+        * Indicación clara de la pantalla
+        * Matriz de asientos con símbolos intuitivos (O=Disponible, P=Preferencial, 
+          X=Ocupado, S=Seleccionado)
+        * Numeración de columnas (1-12) y letras de filas (A-H)
+        * Leyenda explicativa de los símbolos
+
+   c) SELECCIÓN DE ASIENTOS:
+      - Sistema de entrada intuitivo: letra de fila + número de columna (ej: A5)
+      - Validación completa de formato y rango de asientos
+      - Confirmación mediante la palabra "CONFIRMAR"
+      - Manejo especial de asientos ocupados con opción de lista de espera
+
+   d) GESTIÓN DE LISTA DE ESPERA:
+      - Cuando un asiento está ocupado, ofrece ingresar a lista de espera
+      - Crea automáticamente una reserva con estado "PENDIENTE"
+      - Proporciona submenu para volver a intentar o regresar al catálogo
+      - Actualiza reservas pendientes a "ACTIVA" cuando se completa el proceso
+
+   e) SELECCIÓN DE SNACKS:
+      - Muestra catálogo completo con precios
+      - Permite seleccionar múltiples productos con cantidades específicas
+      - Opción de continuar sin snacks o regresar a modificar asientos
+      - Cálculo automático de subtotales por producto
+
+   f) RESUMEN DETALLADO:
+      - Información completa de la función seleccionada
+      - Lista detallada de asientos con tipo (preferencial/normal) y precios
+      - Desglose de snacks con cantidades y subtotales
+      - Resumen financiero con subtotales y total final
+      - Opciones para confirmar o modificar snacks
+
+   g) CONFIRMACIÓN FINAL:
+      - Actualiza asientos de SELECCIONADO a OCUPADO permanentemente
+      - Genera ID único de reserva
+      - Actualiza reservas pendientes existentes o crea nuevas
+      - Mensaje de confirmación con detalles de la transacción
+
+4. FUNCIONALIDADES ADICIONALES:
+
+   a) BÚSQUEDA INTELIGENTE DE PELÍCULAS:
+      - Búsqueda insensible a mayúsculas y minúsculas
+      - Sistema de sugerencias cuando no encuentra coincidencia exacta
+      - Utiliza algoritmos de coincidencia parcial para mejorar la experiencia
+
+   b) GESTIÓN COMPLETA DE RESERVAS:
+      - Visualización de todas las reservas con estados claros (ACTIVA, CANCELADA, PENDIENTE)
+      - Búsqueda específica por ID de reserva
+      - Cancelación de reservas con liberación automática de asientos
+      - Información detallada incluyendo asientos, snacks y totales
+
+   c) SALIDA CONTROLADA:
+      - Mensaje de agradecimiento personalizado
+      - Liberación explícita de toda la memoria utilizada
+      - Limpieza de estructuras de datos antes del cierre
+
+CUMPLIMIENTO DE CRITERIOS ACADÉMICOS:
+
+1. PRESENTACIÓN DE MENÚ (5%):
+   - Menú principal integrado con cartelera
+   - Submenus contextuales en cada etapa del proceso
+   - Formato consistente con prefijos informativos
+
+2. OPERACIONES DE ASIGNACIÓN (10%):
+   - Asignación de asientos con cambio de estado permanente
+   - Creación y actualización de reservas
+   - Gestión de cantidades de snacks
+
+3. OPERACIONES DE BÚSQUEDA (10%):
+   - Búsqueda de películas por ID y por nombre
+   - Búsqueda de reservas por ID
+   - Búsqueda de snacks en el catálogo
+   - Algoritmos de coincidencia parcial para sugerencias
+
+4. PRESENTAR INFORMACIÓN (5%):
+   - Cartelera completa en menú principal
+   - Visualización gráfica de salas
+   - Resumen detallado de reservas
+   - Detalles completos de cada reserva
+
+5. ELIMINAR UN REGISTRO (5%):
+   - Cancelación de reservas por ID
+   - Liberación automática de asientos asociados
+   - Cambio de estado a CANCELADA manteniendo historial
+
+6. GESTIÓN DE TURNOS O COLAS (15%):
+   - Cola de lista de espera para asientos ocupados
+   - Estados de reserva (PENDIENTE, ACTIVA, CANCELADA)
+   - Procesamiento automático cuando se liberan asientos
+   - Actualización de reservas pendientes a activas
+
+CARACTERÍSTICAS TÉCNICAS DESTACADAS:
+
+1. MANEJO DE MEMORIA:
+   - Uso eficiente de vectores dinámicos
+   - Liberación explícita de memoria al salir
+   - Gestión de referencias para evitar copias innecesarias
+
+2. VALIDACIÓN DE DATOS:
+   - Verificación de rangos de asientos
+   - Validación de IDs de películas y reservas
+   - Control de estados para evitar inconsistencias
+
+3. EXPERIENCIA DE USUARIO:
+   - Mensajes claros con prefijos informativos (| INFO |, | ERROR |, | ¡ALERTA! |)
+   - Emojis descriptivos para mejorar la comprensión
+   - Separadores visuales para organizar la información
+   - Confirmaciones y alertas apropiadas en cada acción
+
+4. PERSISTENCIA DE ESTADO:
+   - Los asientos reservados permanecen ocupados durante toda la sesión
+   - Las reservas mantienen su estado hasta ser explícitamente canceladas
+   - La lista de espera se procesa automáticamente cuando hay cambios
+
+CONCLUSIÓN:
+
+El Sistema de Reservas Cinemark representa una implementación completa y robusta 
+que combina estructuras de datos fundamentales con una experiencia de usuario 
+intuitiva. Cumple todos los criterios académicos requeridos mientras proporciona 
+funcionalidades prácticas que emulan un sistema de cine real. La arquitectura 
+modular y el manejo cuidadoso de la memoria demuestran buenas prácticas de 
+programación en C++.
+
 ===============================================================================
-
-FUNCION GestionarListaEspera():
-    SI cola_reservas.TAMAÑO() >= LIMITE_RESERVAS ENTONCES
-        ESCRIBIR "Sistema ocupado. Agregando a lista de espera..."
-        lista_espera.ENCOLAR(reserva_actual)
-        ESCRIBIR "Posición en lista de espera: " + lista_espera.TAMAÑO()
-    SINO
-        ProcesarReserva()
-
-FUNCION ProcesarListaEspera():
-    SI NO lista_espera.ESTA_VACIA() ENTONCES
-        siguiente_reserva = lista_espera.DESENCOLAR()
-        ESCRIBIR "Procesando reserva de lista de espera..."
-        ProcesarReserva(siguiente_reserva)
-
-10. FUNCIONES AUXILIARES
-===============================================================================
-
-FUNCION GenerarIDReserva():
-    ESTATICO contador = 1000
-    contador = contador + 1
-    RETORNAR contador
-
-FUNCION LimpiarReservaActual():
-    reserva_actual.asientos_seleccionados.LIMPIAR()
-    reserva_actual.snacks_seleccionados.LIMPIAR()
-    reserva_actual.total = 0
-    reserva_actual.funcion_id = 0
-
-FUNCION CancelarSeleccion():
-    PARA CADA asiento EN reserva_actual.asientos_seleccionados:
-        asiento.estado = DISPONIBLE
-    LimpiarReservaActual()
-    ESCRIBIR "Selección cancelada"
-
-FUNCION MostrarReservas():
-    SI cola_reservas.ESTA_VACIA() ENTONCES
-        ESCRIBIR "No hay reservas activas"
-    SINO
-        ESCRIBIR "=== RESERVAS ACTIVAS ==="
-        PARA CADA reserva EN cola_reservas:
-            funcion = BuscarFuncion(reserva.funcion_id)
-            ESCRIBIR "ID: " + reserva.id
-            ESCRIBIR "Película: " + funcion.pelicula
-            ESCRIBIR "Asientos: " + reserva.asientos_seleccionados.TAMAÑO()
-            ESCRIBIR "Total: $" + reserva.total
-            ESCRIBIR "------------------------"
-
-===============================================================================
-                                    FIN DEL PSEUDOCÓDIGO
+                                FIN DEL DOCUMENTO
 ===============================================================================
