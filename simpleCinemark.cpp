@@ -1,10 +1,3 @@
-// ============================= SISTEMA DE RESERVAS CINEMARK =============================
-// Proyecto: Sistema de Reservas para Cine - Estructuras de Datos y Algoritmos
-// Autor: [Tu Nombre]
-// Fecha: Agosto 2025
-// Descripción: Sistema completo de reservas que emula las funcionalidades de Cinemark
-// ==================================================================================
-
 #include <iostream>
 #include <vector>
 #include <string>
@@ -76,12 +69,11 @@ struct Reserva {
 
 class SistemaCinemark {
 private:
-    // Variables del sistema - Cumple criterio: Operaciones de asignación (10%)
     vector<vector<Asiento>> salas;
     vector<Pelicula> peliculas;
     vector<Snack> catalogoSnacks;
     vector<Reserva> reservasRealizadas;
-    queue<Reserva> listaEspera; // Cumple criterio: Gestión de turnos o colas (15%)
+    queue<Reserva> listaEspera;
     
     int contadorReservas;
     const int FILAS = 8;
@@ -138,14 +130,12 @@ public:
     }
     
     // ============================= MENÚ PRINCIPAL =============================
-    // Cumple criterio: Presentación de un menú (5%)
     
     void mostrarMenuPrincipal() {
         cout << "\n" << string(70, '=') << endl;
         cout << "| ===🎬=== CARTELERA CINEMARK ===🎬=== |" << endl;
         cout << string(70, '=') << endl;
         
-        // Mostrar catálogo de películas - Cumple criterio: Presentar información (5%)
         cout << "| INFO | 🎭 PELÍCULAS DISPONIBLES:" << endl;
         cout << string(70, '-') << endl;
         
@@ -200,7 +190,6 @@ public:
         cout << "\n| PREGUNTA | 🎬 Ingrese el ID de la película: ";
         cin >> idPelicula;
         
-        // Cumple criterio: Operaciones de búsqueda (10%)
         auto it = find_if(peliculas.begin(), peliculas.end(), 
                          [idPelicula](const Pelicula& p) { return p.id == idPelicula; });
         
@@ -323,7 +312,6 @@ public:
         int index = fila * COLUMNAS + columna;
         
         if (sala[index].estado == OCUPADO) {
-            // Cumple criterio: Gestión de turnos o colas (15%)
             cout << "| ¡ALERTA! | ⚠️ El asiento ya se ha reservado" << endl;
             cout << "| PREGUNTA | 🎯 ¿Quiere entrar a la fila de espera hasta que este sea liberado? (s/n): ";
             char respuesta;
@@ -564,7 +552,6 @@ public:
     
     void confirmarReserva(const Pelicula& pelicula, vector<Asiento>& asientosSeleccionados, 
                          vector<Snack>& snacksSeleccionados, double total) {
-        // Cumple criterio: Operaciones de asignación (10%)
         
         bool reservaPendienteActualizada = false;
         for (auto& reserva : reservasRealizadas) {
@@ -628,9 +615,7 @@ public:
         }
     }
     
-    // ============================= BÚSQUEDA DE PELÍCULAS =============================
-    // Cumple criterio: Operaciones de búsqueda (10%)
-    
+    // ============================= BÚSQUEDA DE PELÍCULAS =============================    
     void buscarPeliculaPorNombre() {
         string nombreBuscado;
         cout << "\n| PREGUNTA | 🔍 Ingrese el nombre de la película: ";
@@ -681,7 +666,6 @@ public:
     }
     
     // ============================= MOSTRAR RESERVAS =============================
-    // Cumple criterio: Presentar información (5%)
     
     void mostrarReservas() {
         if (reservasRealizadas.empty()) {
@@ -772,7 +756,6 @@ public:
     }
     
     void eliminarReservaPorId() {
-        // Cumple criterio: Eliminar un registro (5%)
         int id;
         cout << "| PREGUNTA | 🗑️ Ingrese ID de reserva a eliminar: ";
         cin >> id;
